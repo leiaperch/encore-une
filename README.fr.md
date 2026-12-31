@@ -1,9 +1,10 @@
-<p align="center"><img src="docs/images/banner.jpg" alt="Écran-titre d'Encore Une ! : Valentin tient un seau d'eau pendant qu'Alfred, rouge de colère, passe la porte" width="100%"></p>
+<p align="center"><a href="https://leiaperch.github.io/encore-une/"><img src="docs/images/banner.jpg" alt="Écran-titre d'Encore Une ! : Valentin tient un seau d'eau pendant qu'Alfred, rouge de colère, passe la porte" width="100%"></a></p>
 
 <h1 align="center">Encore Une !</h1>
 
 <p align="center">Les parents sont sortis. Alfred, le majordome, est chargé de te surveiller. Pauvre Alfred.<br>
-Un jeu de farces en 3D pour téléphone, en hommage à ONE (Amstrad CPC, 1986). <a href="README.md">Read in English</a></p>
+Un jeu de farces en 3D pour téléphone, en hommage à ONE (Amstrad CPC, 1986).<br>
+<a href="https://leiaperch.github.io/encore-une/">Jouer dans le navigateur</a> · <a href="README.md">Read in English</a></p>
 
 Tu es Valentin. Tu ramasses ce qui traîne dans la maison, tu poses un piège sur le chemin d'Alfred et tu files. Il devient rouge et te court après. Tant qu'il est en colère, chaque nouvelle farce rapporte plus, jusqu'à cinq fois les points.
 

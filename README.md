@@ -1,9 +1,10 @@
-<p align="center"><img src="docs/images/banner.jpg" alt="Encore Une ! title screen: Valentin holds a bucket of water while Alfred, red with anger, comes through the door" width="100%"></p>
+<p align="center"><a href="https://leiaperch.github.io/encore-une/"><img src="docs/images/banner.jpg" alt="Encore Une ! title screen: Valentin holds a bucket of water while Alfred, red with anger, comes through the door" width="100%"></a></p>
 
 <h1 align="center">Encore Une !</h1>
 
 <p align="center">The parents are out. Alfred the butler is in charge. Poor Alfred.<br>
-A 3D prank game for phones, in tribute to ONE (Amstrad CPC, 1986). <a href="README.fr.md">Lire en français</a></p>
+A 3D prank game for phones, in tribute to ONE (Amstrad CPC, 1986).<br>
+<a href="https://leiaperch.github.io/encore-une/">Play in the browser</a> · <a href="README.fr.md">Lire en français</a></p>
 
 You are Valentin. You pick up whatever lies around the house, set a trap on Alfred's path and get out of the way. He turns red and chases you. While he is still angry, each new prank is worth more, up to five times the points.
 
