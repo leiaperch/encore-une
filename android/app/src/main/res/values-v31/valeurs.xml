@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Jeu" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bleu</item>
+        <item name="android:colorPrimary">@color/bleu</item>
+        <item name="android:windowSplashScreenBackground">@color/bleu</item>
+    </style>
+</resources>

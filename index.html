@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Encore Une !</title>
+<meta name="description" content="Jeu d’action comique pour téléphone, en français : un garnement en salopette jaune piège un majordome moustachu qui devient rouge de colère et le poursuit dans une maison de poupée en 3D. On ramasse bananes, seaux, tartes et râteaux, on pose des pièges, on se cache. Hommage en 3D cartoon à ONE (Amstrad CPC, 1986), avec un mode d’affichage à gros pixels. Farces, course-poursuite, rétro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12109a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Encore Une !">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icone-192.png">
+<link rel="apple-touch-icon" href="icons/icone-180.png">
+<link rel="preload" href="fonts/spicy-rice.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" data-screen="title">
+
+  <section id="title" aria-label="Accueil">
+    <div id="poster" aria-hidden="true"></div>
+    <h1 id="logo" aria-label="Encore Une !">
+      <svg viewBox="0 0 400 214" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="feu" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".12" stop-color="#fff35c"/><stop offset=".38" stop-color="#ffb01f"/><stop offset=".58" stop-color="#ff3b1f"/><stop offset=".78" stop-color="#ff1fa8"/><stop offset=".96" stop-color="#5a35ff"/>
+          </linearGradient>
+        </defs>
+        <g class="logo">
+          <text x="112" y="58" font-size="60" transform="rotate(-5 112 58)">Encore</text>
+          <text class="big" x="26" y="186" font-size="158" transform="rotate(-6 70 186)">U</text>
+          <text class="big" x="136" y="176" font-size="146" transform="rotate(3 180 176)">n</text>
+          <text class="big" x="236" y="184" font-size="158" transform="rotate(-3 270 184)">e</text>
+          <text class="big" x="332" y="182" font-size="150" transform="rotate(8 350 182)">!</text>
+        </g>
+      </svg>
+    </h1>
+    <div class="denim">
+      <button id="play" class="btn red large">Jouer</button>
+      <div class="row">
+        <button id="open-levels" class="btn">Le week-end</button>
+        <button id="open-help" class="btn">Les farces</button>
+      </div>
+      <div class="row">
+        <button class="btn small" data-toggle="sound" aria-pressed="true">Son : <b></b></button>
+        <button class="btn small" data-toggle="retro" aria-pressed="false">Pixels 1986 : <b></b></button>
+      </div>
+      <p>Hommage à <button id="open-about" class="link">ONE, Amstrad CPC, 1986</button></p>
+    </div>
+  </section>
+
+  <section id="game" aria-label="Partie en cours">
+    <header>
+      <div id="lives" aria-label="Vies"></div>
+      <output id="score" aria-label="Score">0</output>
+      <div id="clock" aria-label="Temps restant"></div>
+      <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16"/></svg></button>
+      <div id="rage" role="meter" aria-label="Colère d’Alfred" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div>
+    </header>
+    <div id="stage">
+      <canvas id="view" aria-label="La maison, vue de face"></canvas>
+      <p id="hint" role="status"></p>
+    </div>
+    <footer class="denim">
+      <div id="pockets" role="group" aria-label="Tes dix poches"></div>
+      <div id="pad" role="group" aria-label="Se déplacer">
+        <button id="left" aria-label="Gauche"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <button id="right" aria-label="Droite"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+      </div>
+      <div id="acts">
+        <button id="act" disabled>Action</button>
+        <button id="jump">Sauter</button>
+      </div>
+    </footer>
+  </section>
+
+  <div id="sheet" hidden><div id="card" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+</main>
+<noscript>Ce jeu a besoin de JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

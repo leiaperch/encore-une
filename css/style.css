@@ -1,0 +1,140 @@
+@font-face { font-family: "Spicy Rice"; src: url("../fonts/spicy-rice.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Grandstander; src: url("../fonts/grandstander.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --ink: #1b1140; --blue: #12109a; --blue2: #2a28d8; --denim: #ffb92b; --denim2: #f39a12; --cream: #fff6e0;
+  --red: #e2202c; --yellow: #ffe14a;
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--blue); }
+body { color: var(--ink); font: 600 16px/1.4 Grandstander, "Comic Sans MS", system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#app { height: 100%; position: relative; }
+#app > section { position: absolute; inset: 0; display: none; }
+#app[data-screen=title] #title, #app[data-screen=game] #game { display: grid; }
+canvas { display: block; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 4px solid var(--blue2); outline-offset: 2px; }
+.denim :focus-visible { outline-color: var(--blue); }
+
+/* Toile de salopette : boutons cousus */
+.denim { background: var(--denim); border-top: 3px solid var(--ink); position: relative; }
+.denim::before { content: ""; position: absolute; inset: 5px 0 auto; border-top: 2.5px dashed #fff3c4; pointer-events: none; }
+.btn { min-height: 48px; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 var(--ink); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.btn.red { background: var(--red); color: #fff; }
+.btn.large { font: 400 34px/1.1 "Spicy Rice", Chango, system-ui; min-height: 62px; }
+.btn.small { font-size: 15px; min-height: 44px; padding: 6px 10px; }
+.link { background: none; border: 0; padding: 12px 2px; margin: -12px 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+
+/* Accueil */
+#title { grid-template-rows: minmax(0, 1fr) auto; }
+#poster { position: absolute; inset: 0 0 auto; width: 100%; height: 100%; }
+#title { --panel: 262px; }
+#poster { height: calc(100% - var(--panel) - var(--sb) + 4px); }
+#title h1 { position: relative; justify-self: center; width: min(94vw, 430px, 48vh); padding-top: calc(var(--st) + 10px); pointer-events: none; }
+.logo text { font-family: "Spicy Rice", Chango, system-ui; fill: url(#feu); stroke: var(--ink); stroke-width: 13px; stroke-linejoin: round; paint-order: stroke; filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 3px 0 #fff); }
+.logo text:first-child { fill: #fff; stroke-width: 11px; filter: none; }
+#title .denim { height: calc(var(--panel) + var(--sb)); padding: 20px max(16px, var(--sr)) calc(8px + var(--sb)) max(16px, var(--sl)); display: grid; gap: 11px; justify-items: stretch; align-content: start; }
+#title .denim > * { width: 100%; max-width: 420px; margin-inline: auto; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#title p { text-align: center; font-size: 15px; }
+
+/* Partie */
+#game { grid-template-rows: auto minmax(0, 1fr) auto; background: var(--blue); }
+#game header { color: #fff; padding: calc(var(--st) + 7px) max(12px, var(--sr)) 8px max(12px, var(--sl)); display: grid; grid-template-columns: 1fr auto 1fr 44px; align-items: center; gap: 4px 10px; border-bottom: 3px solid var(--ink); }
+#lives { display: flex; gap: 2px; }
+#lives canvas { width: 32px; height: 36px; }
+#lives .off { filter: grayscale(1) brightness(.55); opacity: .7; }
+#score { font: 400 32px/1 "Spicy Rice", Chango, system-ui; color: var(--yellow); font-variant-numeric: tabular-nums; }
+#clock { text-align: right; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+#clock.soon { color: #ff9aa0; }
+#pause { width: 44px; height: 44px; border: 0; background: none; padding: 10px; }
+svg path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+#rage { grid-column: 1 / -1; height: 14px; border: 2.5px solid var(--ink); border-radius: 9px; background: #0a0860; position: relative; margin: 2px 6px 3px; }
+#rage i { position: absolute; inset: 0; border-radius: 6px; background: linear-gradient(90deg, #ffe14a, #ff8a1f 45%, #f0101c); clip-path: inset(0 100% 0 0 round 6px); }
+#rage b { position: absolute; top: 50%; left: 0; width: 36px; height: 40px; margin: -21px 0 0 -18px; }
+#rage canvas { width: 36px; height: 40px; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.panne { position: absolute; inset: 40% 16px auto; padding: 14px; background: #fff; border: 3px solid var(--ink); border-radius: 14px; }
+#stage { position: relative; overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#hint { position: absolute; left: 12px; right: 12px; bottom: 12px; margin-inline: auto; width: fit-content; max-width: 460px; padding: 9px 16px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 16px; font-weight: 700; text-align: center; line-height: 1.25; pointer-events: none; transition: opacity .2s, transform .2s; }
+#hint:empty, #hint.off { opacity: 0; transform: translateY(12px); }
+
+#game footer { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; padding: 15px max(12px, var(--sr)) calc(12px + var(--sb)) max(12px, var(--sl)); touch-action: none; }
+#pockets { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; max-width: 560px; width: 100%; margin-inline: auto; }
+#pockets button { position: relative; height: 50px; padding: 0; border: 2.5px solid var(--ink); border-radius: 7px 7px 18px 18px; background: var(--denim2) center 40% / auto 44px no-repeat; box-shadow: inset 0 0 0 3px var(--denim2), inset 0 0 0 4.5px #ffd98a; touch-action: manipulation; }
+#pockets button.full { background-color: var(--cream); box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4.5px #f0c36a; }
+#pockets button.full:active { transform: translateY(2px); }
+#pockets button.new { animation: pop .28s; }
+#pockets button.no { animation: no .3s; }
+#pockets small { position: absolute; left: 7px; top: 3px; font-size: 13px; font-weight: 800; line-height: 1; color: #7a4300; }
+@keyframes pop { 40% { transform: scale(1.16); } }
+@keyframes no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+#pad { display: flex; gap: 8px; }
+#pad button, #acts button { height: 66px; border: 3px solid var(--ink); border-radius: 18px; background: var(--blue2); color: #fff; box-shadow: 0 4px 0 var(--ink); font-weight: 800; font-size: 17px; touch-action: none; }
+#pad button { width: 74px; padding: 14px; pointer-events: none; }
+#pad { touch-action: none; cursor: pointer; }
+#pad svg { height: 100%; }
+#pad .down, #acts button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: #4a48ff; }
+#acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#acts button { padding: 4px; }
+#act { background: var(--red) !important; }
+#act:disabled { background: #d98d1c !important; color: #6b3c00; box-shadow: none; border-color: #8a5200; cursor: default; }
+
+@media (max-height: 720px) { #hint { bottom: auto; top: 8px; left: 100px; right: 8px; font-size: 15px; padding: 6px 12px; } #hint.off { transform: translateY(-12px); } }
+
+/* Paysage : tout sur une rangée */
+@media (orientation: landscape) and (max-height: 560px) {
+  #game header { grid-template-columns: auto auto minmax(60px, 1fr) auto 44px; padding-block: calc(var(--st) + 2px) 2px; gap: 16px; }
+  #game header > #rage { grid-column: 3; grid-row: 1; margin: 0 14px; }
+  #game header > #clock { grid-column: 4; } #game header > #pause { grid-column: 5; height: 40px; }
+  #lives canvas { width: 27px; height: 30px; } #score { font-size: 27px; }
+  #game footer { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-top: 11px; padding-bottom: calc(6px + var(--sb)); }
+  #pad { order: 1; } #pockets { order: 2; grid-column: auto; grid-template-columns: repeat(10, 1fr); gap: 4px; } #acts { order: 3; }
+  #pockets button { height: 48px; background-size: auto 36px; background-position: center 65%; } #pockets small { left: 5px; }
+  #pad button, #acts button { height: 50px; } #pad button { width: 56px; padding: 9px; } #acts button { width: 82px; font-size: 14px; }
+  #title { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(290px, 44%); }
+  #poster { width: calc(56% + 4px); height: 100%; right: auto; }
+  #title h1 { grid-area: 1 / 2; z-index: 1; width: min(36vw, 60vh); padding-top: calc(var(--st) + 4px); }
+  #title .denim { grid-area: 1 / 2 / 3; height: 100%; align-content: end; gap: 8px; border-top: 0; border-left: 3px solid var(--ink); padding-block: 8px calc(4px + var(--sb)); }
+  #title .denim::before { inset: 0 auto 0 5px; border-top: 0; border-left: 2.5px dashed #fff3c4; }
+  #title .btn.large { min-height: 50px; font-size: 28px; padding-block: 4px; } #title .row .btn { min-height: 44px; padding: 4px; font-size: 16px; } #title .row .btn.small { font-size: 14px; } #title p { font-size: 14px; }
+}
+@media (min-width: 760px) and (min-height: 561px) {
+  #game footer { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; justify-content: center; padding-inline: max(24px, calc(50vw - 560px)); }
+  #pad { order: 1; } #pockets { order: 2; grid-column: auto; } #acts { order: 3; } #acts button { width: 118px; }
+}
+
+/* Panneaux */
+#sheet { position: absolute; inset: 0; z-index: 2; background: rgba(18, 16, 154, .78); display: grid; place-items: center; padding: calc(12px + var(--st)) 14px calc(12px + var(--sb)); }
+#sheet[hidden] { display: none; }
+#card { width: 100%; max-width: 520px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--cream); border: 3px solid var(--ink); border-radius: 24px; padding: 20px 18px; box-shadow: 0 7px 0 var(--ink); display: grid; gap: 14px; outline: 0; }
+#card h2 { font: 400 34px/1.05 "Spicy Rice", Chango, system-ui; color: var(--red); text-wrap: balance; }
+#card h3 { font-size: 18px; font-weight: 800; }
+#card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 10px; padding-bottom: 4px; }
+.level { width: 100%; display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; text-align: left; padding: 7px; border: 3px solid var(--ink); border-radius: 16px; background: #fff; }
+.level canvas { width: 104px; height: 66px; border-radius: 9px; border: 2px solid var(--ink); }
+.level b { display: block; font-size: 18px; font-weight: 800; line-height: 1.15; }
+.level span { font-size: 15px; }
+.level:disabled { opacity: .55; cursor: default; }
+.stars { display: inline-flex; gap: 3px; vertical-align: -4px; }
+.star { width: 20px; height: 20px; flex: none; }
+.star path { fill: #d9cfb8; stroke: var(--ink); stroke-width: 2; }
+.star.on path { fill: #ffc21a; }
+.goals li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; line-height: 1.25; }
+.goals .star { width: 34px; height: 34px; }
+.goals .star.on { animation: pop .4s; }
+.farces li { display: grid; grid-template-columns: 58px 1fr; gap: 12px; align-items: center; }
+.farces img, .tally img { width: 58px; height: 58px; background: var(--denim); border: 2.5px solid var(--ink); border-radius: 12px; }
+.farces p, #card .note { font-size: 15px; font-weight: 500; line-height: 1.35; }
+.farces em { font-style: normal; font-weight: 800; color: #a3141d; }
+.bigscore { font: 400 62px/1 "Spicy Rice", Chango, system-ui; color: var(--blue); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; }
+.tally div { display: grid; justify-items: center; font-weight: 800; font-size: 15px; }
+.tally img { width: 46px; height: 46px; }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; transition: none !important; } }
